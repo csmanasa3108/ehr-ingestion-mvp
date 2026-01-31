@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ehr
+    username: ehr
+    password: ehr
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  sqs:
+    queueName: ehr-fhir-ingest
+    endpoint: http://localhost:4566
+    region: us-east-1
+    pollIntervalMs: 2000
